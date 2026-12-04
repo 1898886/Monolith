@@ -7,7 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 # 非敏感配置变量（敏感的用 wrangler secret put）
 # 对外公开域名（用于 sitemap.xml / robots.txt 的绝对 URL）；控制台 site_origin 优先，留空时回退此值
-SITE_ORIGIN = "https://monolith-client.pages.dev"
+SITE_ORIGIN = "https://monolith-client-7qs.pages.dev"
 # 运行时默认不做建表/补列；部署流程负责迁移与 schema reconcile。
 AUTO_SCHEMA_MIGRATION = "false"
 # AE GraphQL 查询所需的账户 ID；控制台 cloudflare_account_id 优先。
@@ -20,7 +20,7 @@ CLOUDFLARE_ZONE_ID = ""
 [[d1_databases]]
 binding = "DB"
 database_name = "monolith-db"
-database_id = "260856eb-760d-4a36-aad7-31f8aa1291e9"
+database_id = "0c18a775-2ec3-4c0b-9f2b-f067c9b6b8d9"
 migrations_dir = "src/migrations"
 
 # R2 存储桶绑定
@@ -33,9 +33,10 @@ bucket_name = "monolith-assets"
 # 不需要 AE 增强分析时可整段注释；运行时 /api/track 会静默返回 204，不影响其他功能。
 # 灵感来源: HanAnalytics (MIT) — https://github.com/uxiaohan/HanAnalytics
 # 仅在 Cloudflare 部署时生效，Turso/PG 后端会自动跳过 AE 写入与查询
-[[analytics_engine_datasets]]
-binding = "AE"
-dataset = "monolith_analytics"
+# 本次部署未启用 AE，先注释整段绑定，避免部署报 10089；日后启用 AE 后取消注释即可。
+#[[analytics_engine_datasets]]
+#binding = "AE"
+#dataset = "monolith_analytics"
 
 # 定时触发器 (每 1 分钟执行一次)
 [triggers]
